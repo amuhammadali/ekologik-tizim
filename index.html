@@ -8,12 +8,18 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress"></div>
 
   <!-- Navbar -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#top" class="brand">
-        <span class="brand-icon" aria-hidden="true">🌿</span>
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </span>
         <span>
           EtnoEkologiya
           <span class="brand-sub">Ekologik ta'lim platformasi</span>
@@ -36,10 +42,13 @@
   <!-- Hero -->
   <main id="top">
     <section class="hero">
+      <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+
       <div class="container hero-grid">
         <div>
           <div class="hero-badge">
-            <span>🌱</span> Ilmiy-pedagogik va metodik portal
+            <span class="pulse-dot"></span> Ilmiy-pedagogik va metodik portal
           </div>
           <h1 class="hero-title">
             Etnoekologik madaniyat asosida <span>ekologik ta'lim tizimini</span> takomillashtirish
@@ -67,30 +76,28 @@
           </div>
         </div>
 
-        <aside class="hero-visual" aria-label="Tizimning asosiy ustunlari">
-          <h2 class="visual-title">Takomillashtirilgan tizimning 3 tayanchi</h2>
-          <div class="pillar-list">
-            <div class="pillar-item">
-              <div class="pillar-icon">🏺</div>
-              <div>
-                <h4>Milliy etnoekologik meros</h4>
-                <p>Avesto, Sharq mutafakkirlari asarlari, xalq maqollari va suv-tuproq madaniyati.</p>
-              </div>
+        <aside class="hero-visual" aria-label="Interaktiv etnoekologik tizim">
+          <div class="orbit-header">
+            <span>Interaktiv uyg'unlik modeli</span>
+            <span>✦ Elementni tanlang</span>
+          </div>
+
+          <div class="orbit-stage" id="orbitStage">
+            <div class="orbit-ring orbit-ring-outer"></div>
+            <div class="orbit-ring orbit-ring-inner"></div>
+            <div class="orbit-center">
+              <strong>Etno-Ekologik</strong>
+              <small>Ta'lim yadrosi</small>
             </div>
-            <div class="pillar-item">
-              <div class="pillar-icon">🎓</div>
-              <div>
-                <h4>Zamonaviy pedagogik integratsiya</h4>
-                <p>Biologiya, geografiya va tarbiya fanlariga etnoekologik modullarni singdirish.</p>
-              </div>
-            </div>
-            <div class="pillar-item">
-              <div class="pillar-icon">🤝</div>
-              <div>
-                <h4>Amaliy ekologik mas'uliyat</h4>
-                <p>Oila, mahalla va maktab hamkorligida "Hashar", bog' yaratish va tejamkorlik.</p>
-              </div>
-            </div>
+
+            <button class="orbit-node node-top active" data-orbit="suv">💧 Suv</button>
+            <button class="orbit-node node-right" data-orbit="tuproq">🌱 Tuproq</button>
+            <button class="orbit-node node-bottom" data-orbit="bio">🌳 Bio-olam</button>
+            <button class="orbit-node node-left" data-orbit="havo">🌬️ Havo</button>
+          </div>
+
+          <div class="orbit-info" id="orbitInfo">
+            <!-- JS orqali to'ldiriladi -->
           </div>
         </aside>
       </div>
@@ -107,8 +114,9 @@
           </p>
         </div>
 
-        <div class="grid-3">
+        <div class="grid-3 reveal">
           <article class="card">
+            <span class="card-num">01</span>
             <div class="card-icon">📜</div>
             <h3>"Avesto"dagi ekologik qadriyatlar</h3>
             <p>
@@ -117,6 +125,7 @@
           </article>
 
           <article class="card">
+            <span class="card-num">02</span>
             <div class="card-icon warm">🔭</div>
             <h3>Sharq mutafakkirlari qarashlari</h3>
             <p>
@@ -125,6 +134,7 @@
           </article>
 
           <article class="card">
+            <span class="card-num">03</span>
             <div class="card-icon">🌾</div>
             <h3>Xalq pedagogikasi va urf-odatlar</h3>
             <p>
@@ -133,12 +143,14 @@
           </article>
         </div>
 
-        <div class="quote-banner">
+        <div class="quote-banner reveal">
           <div>
-            <blockquote>«Tabiatni sevish va uni asrash — bu nafaqat ekologik talab, balki xalqimizning ma'naviy madaniyati va milliy o'zligining ajralmas qismidir.»</blockquote>
-            <cite>— Etnoekologik pedagogika konsepsiyasidan</cite>
+            <blockquote id="wisdomQuote">«Tabiatni sevish va uni asrash — bu nafaqat ekologik talab, balki xalqimizning ma'naviy madaniyati va milliy o'zligining ajralmas qismidir.»</blockquote>
+            <cite id="wisdomCite">— Etnoekologik pedagogika konsepsiyasidan</cite>
           </div>
-          <a href="#anananalar" class="btn btn-outline">An'analarni ko'rish</a>
+          <div class="quote-actions">
+            <button type="button" class="btn btn-outline" id="nextWisdomBtn">Keyingi hikmat ↻</button>
+          </div>
         </div>
       </div>
     </section>
