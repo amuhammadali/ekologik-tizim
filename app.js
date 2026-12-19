@@ -718,7 +718,7 @@ const defaultIdeas = [
 const STORAGE_KEY = 'etnoekologiya_ideas_v1';
 const TG_CHAT_KEY = 'etnoekologiya_tg_chat_id';
 const TELEGRAM_BOT_TOKEN = '9288449188:AAFM3OSESOeTVy759jyfjkfzA4o010kl5H0';
-const TELEGRAM_CHAT_ID = ''; // Ixtiyoriy: aniq chat_id kiritish mumkin; bo'sh bo'lsa botga /start yozgan oxirgi chat avtomatik aniqlanadi
+const TELEGRAM_CHAT_ID = '7411855322'; // Barcha takliflar ushbu Telegram ID ga yuboriladi
 
 const ideaForm = document.getElementById('ideaForm');
 const ideaList = document.getElementById('ideaList');
