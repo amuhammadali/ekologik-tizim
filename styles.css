@@ -1406,6 +1406,31 @@ button, input, textarea, select {
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
+.form-status {
+  margin-top: 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  display: none;
+  padding: 11px 14px;
+}
+
+.form-status.show {
+  display: block;
+}
+
+.form-status.success {
+  background: #EFF6FF;
+  border: 1px solid var(--blue-border);
+  color: var(--blue-dark);
+}
+
+.form-status.warn {
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
 .idea-list {
   display: flex;
   flex-direction: column;

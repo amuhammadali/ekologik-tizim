@@ -716,8 +716,79 @@ const defaultIdeas = [
 ];
 
 const STORAGE_KEY = 'etnoekologiya_ideas_v1';
+const TG_CHAT_KEY = 'etnoekologiya_tg_chat_id';
+const TELEGRAM_BOT_TOKEN = '9288449188:AAFM3OSESOeTVy759jyfjkfzA4o010kl5H0';
+const TELEGRAM_CHAT_ID = ''; // Ixtiyoriy: aniq chat_id kiritish mumkin; bo'sh bo'lsa botga /start yozgan oxirgi chat avtomatik aniqlanadi
+
 const ideaForm = document.getElementById('ideaForm');
 const ideaList = document.getElementById('ideaList');
+const formStatus = document.getElementById('formStatus');
+const submitIdeaBtn = document.getElementById('submitIdeaBtn');
+
+function showFormStatus(message, type = 'success') {
+  if (!formStatus) return;
+  formStatus.textContent = message;
+  formStatus.className = `form-status show ${type}`;
+}
+
+async function resolveTelegramChatId() {
+  if (TELEGRAM_CHAT_ID) return TELEGRAM_CHAT_ID;
+  try {
+    const cached = localStorage.getItem(TG_CHAT_KEY);
+    if (cached) return cached;
+  } catch {
+    // ignore storage errors
+  }
+
+  const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getUpdates`);
+  if (!res.ok) throw new Error('Telegram API javob bermadi');
+  const data = await res.json();
+  if (!data.ok || !Array.isArray(data.result) || data.result.length === 0) {
+    return null;
+  }
+
+  for (let i = data.result.length - 1; i >= 0; i--) {
+    const upd = data.result[i];
+    const chatId = upd.message?.chat?.id || upd.channel_post?.chat?.id || upd.my_chat_member?.chat?.id;
+    if (chatId) {
+      try {
+        localStorage.setItem(TG_CHAT_KEY, String(chatId));
+      } catch {
+        // ignore storage errors
+      }
+      return String(chatId);
+    }
+  }
+  return null;
+}
+
+async function sendToTelegram(author, region, text) {
+  const chatId = await resolveTelegramChatId();
+  if (!chatId) {
+    return { sent: false, reason: 'no_chat_id' };
+  }
+
+  const messageText = [
+    'Yangi etnoekologik taklif!',
+    '',
+    `Muallif: ${author}`,
+    `Hudud: ${region}`,
+    `Taklif: ${text}`,
+    `Vaqt: ${new Date().toLocaleString('uz-UZ')}`
+  ].join('\n');
+
+  const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      chat_id: chatId,
+      text: messageText
+    })
+  });
+
+  const data = await res.json();
+  return { sent: Boolean(res.ok && data.ok), reason: data.description || '' };
+}
 
 function getIdeas() {
   try {
@@ -741,13 +812,18 @@ function renderIdeas() {
   `).join('');
 }
 
-ideaForm.addEventListener('submit', (e) => {
+ideaForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const author = document.getElementById('authorName').value.trim();
   const region = document.getElementById('regionName').value;
   const text = document.getElementById('ideaText').value.trim();
 
   if (!author || !text) return;
+
+  if (submitIdeaBtn) {
+    submitIdeaBtn.disabled = true;
+    submitIdeaBtn.textContent = 'Yuborilmoqda...';
+  }
 
   const ideas = getIdeas();
   ideas.unshift({ author, region, text });
@@ -756,9 +832,26 @@ ideaForm.addEventListener('submit', (e) => {
   } catch {
     // localStorage cheklangan bo'lsa ham UI yangilanadi
   }
-
-  ideaForm.reset();
   renderIdeas();
+
+  try {
+    const tgResult = await sendToTelegram(author, region, text);
+    if (tgResult.sent) {
+      showFormStatus('Taklifingiz muvaffaqiyatli saqlandi va Telegram botga yuborildi!', 'success');
+      ideaForm.reset();
+    } else if (tgResult.reason === 'no_chat_id') {
+      showFormStatus('Taklif sahifaga saqlandi. Telegramga borishi uchun botga kirib /start tugmasini bir marta bosing va qayta yuboring.', 'warn');
+    } else {
+      showFormStatus('Taklif sahifaga saqlandi, lekin Telegramga yuborishda xatolik yuz berdi.', 'warn');
+    }
+  } catch {
+    showFormStatus('Taklif sahifaga saqlandi. Internet yoki Telegram API aloqasini tekshiring.', 'warn');
+  } finally {
+    if (submitIdeaBtn) {
+      submitIdeaBtn.disabled = false;
+      submitIdeaBtn.textContent = 'Taklifni yuborish';
+    }
+  }
 });
 
 renderIdeas();
