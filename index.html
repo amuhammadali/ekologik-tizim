@@ -11,30 +11,38 @@
   <div class="scroll-progress" id="scrollProgress"></div>
 
   <!-- Navbar -->
-  <header class="navbar">
+  <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="#top" class="brand">
         <span class="brand-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
             <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
           </svg>
         </span>
         <span>
           EtnoEkologiya
-          <span class="brand-sub">Ekologik ta'lim platformasi</span>
+          <span class="brand-sub">Ekologik ta'lim tizimi</span>
         </span>
       </a>
 
-      <button class="mobile-toggle" id="mobileToggle" aria-label="Menyuni ochish">☰</button>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Menyuni ochish">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
 
       <ul class="nav-links" id="navLinks">
-        <li><a href="#nazariya">Nazariy asoslar</a></li>
+        <li><a href="#nazariya">Nazariya</a></li>
         <li><a href="#anananalar">An'analar</a></li>
-        <li><a href="#model">Ta'lim modeli</a></li>
+        <li><a href="#model">Model</a></li>
         <li><a href="#bosqichlar">Bosqichlar</a></li>
         <li><a href="#resurslar">Metodika</a></li>
-        <li><a href="#test" class="nav-cta">Bilimni sinash</a></li>
+        <li><a href="#takliflar">Takliflar</a></li>
+        <li>
+          <a href="#test" class="nav-cta">
+            Bilimni sinash
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </li>
       </ul>
     </div>
   </header>
@@ -386,27 +394,47 @@
 
   <!-- Footer -->
   <footer class="footer">
+    <div class="footer-glow" aria-hidden="true"></div>
     <div class="container">
-      <div class="footer-inner">
-        <div>
-          <strong style="color: #fff; font-size: 1.1rem; display: inline-flex; align-items: center; gap: 8px;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="#top" class="footer-brand">
+            <span class="footer-brand-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            </span>
             EtnoEkologiya
-          </strong>
-          <p style="font-size: 0.9rem; margin-top: 4px;">
-            Etnoekologik madaniyat asosida ekologik ta'lim tizimini takomillashtirish ilmiy-metodik portali
+          </a>
+          <p class="footer-desc">
+            Etnoekologik madaniyat va milliy qadriyatlar asosida zamonaviy ekologik ta'lim tizimini takomillashtirish ilmiy-metodik portali.
           </p>
+          <span class="footer-pill">Ilmiy-pedagogik platforma</span>
         </div>
-        <div style="display: flex; gap: 18px; font-size: 0.9rem;">
-          <a href="#nazariya">Nazariya</a>
-          <a href="#model">Model</a>
-          <a href="#resurslar">Metodika</a>
-          <a href="#test">Test</a>
+
+        <div class="footer-links-col">
+          <h4>Bo'limlar</h4>
+          <div class="footer-links-grid">
+            <a href="#nazariya">Nazariy asoslar</a>
+            <a href="#anananalar">Xalq an'analari</a>
+            <a href="#model">Ta'lim modeli</a>
+            <a href="#bosqichlar">Ta'lim bosqichlari</a>
+            <a href="#resurslar">Dars ishlanmalari</a>
+            <a href="#test">Interaktiv test</a>
+          </div>
+        </div>
+
+        <div class="footer-action-col">
+          <h4>Hamkorlik</h4>
+          <p>O'z hududingizdagi etnoekologik tajriba va metodik takliflarni ulashing.</p>
+          <div class="footer-actions">
+            <a href="#takliflar" class="footer-btn-primary">Taklif yuborish →</a>
+            <a href="#top" class="footer-btn-top" aria-label="Yuqoriga qaytish">↑</a>
+          </div>
         </div>
       </div>
+
       <div class="footer-bottom">
         <span>© 2026 EtnoEkologiya loyihasi. Barcha huquqlar himoyalangan.</span>
-        <span>Barqaror taraqqiyot va ekologik ta'lim uchun</span>
+        <span>Barqaror taraqqiyot va uzluksiz ekologik ta'lim uchun</span>
       </div>
     </div>
   </footer>
