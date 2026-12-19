@@ -1,12 +1,35 @@
-// Yuqori skroll progress chizig'i
+// Yuqori skroll progress chizig'i va navbar soya/aktiv bo'lim effekti
 const scrollProgress = document.getElementById('scrollProgress');
-if (scrollProgress) {
-  window.addEventListener('scroll', () => {
+const navbarEl = document.getElementById('navbar');
+const navItems = document.querySelectorAll('#navLinks a[href^="#"]');
+const trackedSections = Array.from(navItems)
+  .map((a) => document.querySelector(a.getAttribute('href')))
+  .filter(Boolean);
+
+window.addEventListener('scroll', () => {
+  if (scrollProgress) {
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
     const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
     scrollProgress.style.width = `${scrolled}%`;
+  }
+
+  if (navbarEl) {
+    navbarEl.classList.toggle('scrolled', window.scrollY > 16);
+  }
+
+  const scrollPos = window.scrollY + 140;
+  let activeId = '';
+  trackedSections.forEach((sec) => {
+    if (sec.offsetTop <= scrollPos) {
+      activeId = `#${sec.id}`;
+    }
   });
-}
+  navItems.forEach((link) => {
+    if (!link.classList.contains('nav-cta')) {
+      link.classList.toggle('active', link.getAttribute('href') === activeId);
+    }
+  });
+});
 
 // Skroll paytida elementlarni ravon ko'rsatish
 const revealEls = document.querySelectorAll('.reveal');
