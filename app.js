@@ -1,3 +1,110 @@
+// Yuqori skroll progress chizig'i
+const scrollProgress = document.getElementById('scrollProgress');
+if (scrollProgress) {
+  window.addEventListener('scroll', () => {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+    scrollProgress.style.width = `${scrolled}%`;
+  });
+}
+
+// Skroll paytida elementlarni ravon ko'rsatish
+const revealEls = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window && revealEls.length) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  revealEls.forEach((el) => observer.observe(el));
+} else {
+  revealEls.forEach((el) => el.classList.add('visible'));
+}
+
+// Hero interaktiv orbital ekotizim modeli
+const orbitData = {
+  suv: {
+    title: '💧 Suv madaniyati va tejamkorlik',
+    text: 'Miroblik an\'anasi, ariq-buloqlarni pok saqlash va suvni uvol qilmaslik orqali o\'quvchilarda gidroekologik mas\'uliyatni tarbiyalash.'
+  },
+  tuproq: {
+    title: '🌱 Tuproq va dehqonchilik etikasi',
+    text: 'Yerni "ona tuproq" sifatida e\'zozlash, almashlab ekish va tuproq unumdorligini asrashga asoslangan xalq tajribasi.'
+  },
+  bio: {
+    title: '🌳 O\'simlik va hayvonot olamiga mehr',
+    text: '"Birni kessang, o\'nni ek", qushlar va jonivorlarga ozor bermaslik tamoyillari orqali bioetika va amaliy ekologik faollikni rivojlantirish.'
+  },
+  havo: {
+    title: '🌬️ Toza havo va yashil muhit',
+    text: 'Ibn Sino ta\'limotidagi toza havo va bog\'-rog\'larning salomatlikdagi o\'rnini zamonaviy ekologik ta\'lim bilan bog\'lash.'
+  }
+};
+
+const orbitNodes = document.querySelectorAll('.orbit-node');
+const orbitInfo = document.getElementById('orbitInfo');
+
+function renderOrbit(key) {
+  if (!orbitInfo || !orbitData[key]) return;
+  const item = orbitData[key];
+  orbitInfo.innerHTML = `
+    <div class="fade-in">
+      <h4>${item.title}</h4>
+      <p>${item.text}</p>
+    </div>
+  `;
+}
+
+if (orbitNodes.length) {
+  orbitNodes.forEach((node) => {
+    node.addEventListener('click', () => {
+      orbitNodes.forEach((n) => n.classList.remove('active'));
+      node.classList.add('active');
+      renderOrbit(node.dataset.orbit);
+    });
+  });
+  renderOrbit('suv');
+}
+
+// Hikmatlar almashtirgichi
+const wisdomList = [
+  {
+    quote: '«Tabiatni sevish va uni asrash — bu nafaqat ekologik talab, balki xalqimizning ma\'naviy madaniyati va milliy o\'zligining ajralmas qismidir.»',
+    cite: '— Etnoekologik pedagogika konsepsiyasidan'
+  },
+  {
+    quote: '«Birni kessang, o\'nni ek; yer bilan do\'st bo\'lsang, el bilan boy bo\'lasan.»',
+    cite: '— O\'zbek xalq maqoli'
+  },
+  {
+    quote: '«Suv — hayot manbai. Kimki oqar suvni iflos qilsa, o\'z kelajagini bulg\'agan bo\'ladi.»',
+    cite: '— "Avesto" ekologik o\'gitlaridan'
+  },
+  {
+    quote: '«Agar chang va tutun bo\'lmasa edi, inson ming yil umr ko\'rgan bo\'lur edi.»',
+    cite: '— Abu Ali ibn Sino'
+  }
+];
+
+let wisdomIndex = 0;
+const nextWisdomBtn = document.getElementById('nextWisdomBtn');
+const wisdomQuote = document.getElementById('wisdomQuote');
+const wisdomCite = document.getElementById('wisdomCite');
+
+if (nextWisdomBtn && wisdomQuote && wisdomCite) {
+  nextWisdomBtn.addEventListener('click', () => {
+    wisdomIndex = (wisdomIndex + 1) % wisdomList.length;
+    wisdomQuote.textContent = wisdomList[wisdomIndex].quote;
+    wisdomCite.textContent = wisdomList[wisdomIndex].cite;
+  });
+}
+
 // Mobil menyu
 const mobileToggle = document.getElementById('mobileToggle');
 const navLinks = document.getElementById('navLinks');
