@@ -180,11 +180,11 @@ function renderTraditions(filter = 'all') {
     : traditionsData.filter((item) => item.category === filter);
 
   traditionsGrid.innerHTML = items.map((item) => `
-    <article class="card tradition-card">
+    <article class="card tradition-card fade-in">
       <div>
         <div class="tradition-meta">
-          <span class="badge ${item.category === 'hikmat' || item.category === 'tuproq' ? 'warm' : ''}">${item.categoryLabel}</span>
-          <span style="font-size: 1.5rem;">${item.icon}</span>
+          <span class="badge ${item.category === 'hikmat' || item.category === 'tuproq' ? 'sky' : ''}">${item.categoryLabel}</span>
+          <span style="font-size: 1.45rem;">${item.icon}</span>
         </div>
         <h3>${item.title}</h3>
         <p>${item.desc}</p>
@@ -254,15 +254,17 @@ const modelPanel = document.getElementById('modelPanel');
 function renderModelBlock(key) {
   const block = modelBlocks[key];
   modelPanel.innerHTML = `
-    <h3>${block.title}</h3>
-    <p class="model-panel-desc">${block.desc}</p>
-    <div class="model-points">
-      ${block.points.map((p) => `
-        <div class="model-point">
-          <h4>${p.title}</h4>
-          <p>${p.text}</p>
-        </div>
-      `).join('')}
+    <div class="fade-in">
+      <h3>${block.title}</h3>
+      <p class="model-panel-desc">${block.desc}</p>
+      <div class="model-points">
+        ${block.points.map((p) => `
+          <div class="model-point">
+            <h4>${p.title}</h4>
+            <p>${p.text}</p>
+          </div>
+        `).join('')}
+      </div>
     </div>
   `;
 }
@@ -296,7 +298,7 @@ const compareGrid = document.getElementById('compareGrid');
 
 function renderCompare(mode) {
   compareGrid.innerHTML = compareData[mode].map((item) => `
-    <div class="compare-item">
+    <div class="compare-item fade-in">
       <strong>${item.label}</strong>
       <span>${item.text}</span>
     </div>
@@ -367,14 +369,14 @@ const levelCard = document.getElementById('levelCard');
 function renderLevel(key) {
   const data = levelsData[key];
   levelCard.innerHTML = `
-    <div>
+    <div class="fade-in">
       <h3>${data.title}</h3>
       <p style="color: var(--text-muted); margin-top: 6px;">${data.subtitle}</p>
       <ul class="level-list">
         ${data.items.map((item) => `<li>${item}</li>`).join('')}
       </ul>
     </div>
-    <div class="level-outcome">
+    <div class="level-outcome fade-in">
       <h4>${data.outcomeTitle}</h4>
       <p style="font-size: 0.95rem; color: var(--text-main);">${data.outcomeText}</p>
     </div>
@@ -474,6 +476,11 @@ lessonList.addEventListener('click', (e) => {
 modalClose.addEventListener('click', () => lessonModal.classList.remove('open'));
 lessonModal.addEventListener('click', (e) => {
   if (e.target === lessonModal) lessonModal.classList.remove('open');
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && lessonModal.classList.contains('open')) {
+    lessonModal.classList.remove('open');
+  }
 });
 
 // 5. Etnoekologik lug'at
