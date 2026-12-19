@@ -27,22 +27,42 @@ if ('IntersectionObserver' in window && revealEls.length) {
   revealEls.forEach((el) => el.classList.add('visible'));
 }
 
+// Kartochkalarda kursor yorug'ligi effekti (spotlight)
+document.addEventListener('mousemove', (e) => {
+  const card = e.target.closest('.card');
+  if (!card) return;
+  const rect = card.getBoundingClientRect();
+  card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+  card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+});
+
+// Minimalist ko'k SVG stikerlar
+const svgIcons = {
+  droplet: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>',
+  waves: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>',
+  sprout: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-9"/><path d="M15.14 8.86a4 4 0 0 1 5.66 0l-5.66 5.66a4 4 0 0 1 0-5.66z"/><path d="M8.86 8.86a4 4 0 0 0-5.66 0l5.66 5.66a4 4 0 0 0 0-5.66z"/></svg>',
+  leaf: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>',
+  feather: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>',
+  book: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
+  pin: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>'
+};
+
 // Hero interaktiv orbital ekotizim modeli
 const orbitData = {
   suv: {
-    title: '💧 Suv madaniyati va tejamkorlik',
+    title: 'Suv madaniyati va tejamkorlik',
     text: 'Miroblik an\'anasi, ariq-buloqlarni pok saqlash va suvni uvol qilmaslik orqali o\'quvchilarda gidroekologik mas\'uliyatni tarbiyalash.'
   },
   tuproq: {
-    title: '🌱 Tuproq va dehqonchilik etikasi',
+    title: 'Tuproq va dehqonchilik etikasi',
     text: 'Yerni "ona tuproq" sifatida e\'zozlash, almashlab ekish va tuproq unumdorligini asrashga asoslangan xalq tajribasi.'
   },
   bio: {
-    title: '🌳 O\'simlik va hayvonot olamiga mehr',
+    title: 'O\'simlik va hayvonot olamiga mehr',
     text: '"Birni kessang, o\'nni ek", qushlar va jonivorlarga ozor bermaslik tamoyillari orqali bioetika va amaliy ekologik faollikni rivojlantirish.'
   },
   havo: {
-    title: '🌬️ Toza havo va yashil muhit',
+    title: 'Toza havo va yashil muhit',
     text: 'Ibn Sino ta\'limotidagi toza havo va bog\'-rog\'larning salomatlikdagi o\'rnini zamonaviy ekologik ta\'lim bilan bog\'lash.'
   }
 };
@@ -124,7 +144,7 @@ const traditionsData = [
   {
     category: 'suv',
     categoryLabel: 'Suv madaniyati',
-    icon: '💧',
+    icon: svgIcons.droplet,
     title: 'Miroblik va ariq tozalash an\'anasi',
     desc: 'Xalqimizda suv taqsimotini adolatli boshqarish ("miroblik") hamda bahorgi ariq-zovurlarni jamoaviy tozalash muqaddas burch hisoblangan.',
     edu: 'Pedagogik ahamiyati: Suv resurslarini tejash va gidroekologik mas\'uliyatni shakllantirish.'
@@ -132,7 +152,7 @@ const traditionsData = [
   {
     category: 'suv',
     categoryLabel: 'Suv madaniyati',
-    icon: '🌊',
+    icon: svgIcons.waves,
     title: '"Suvga tupurma" va chashma e\'zozi',
     desc: 'Oqar suv va buloqlarni pok saqlash xalq axloqining asosiy qoidalaridan biri bo\'lib, sanitariya-ekologik madaniyatni ifodalaydi.',
     edu: 'Pedagogik ahamiyati: Boshlang\'ich sinflarda gigiyena va tabiatni ifloslantirmaslik odatini singdirish.'
@@ -140,7 +160,7 @@ const traditionsData = [
   {
     category: 'tuproq',
     categoryLabel: 'Tuproq va bog\'dorchilik',
-    icon: '🌳',
+    icon: svgIcons.sprout,
     title: 'Ko\'chat ekish va "Hashar" marosimi',
     desc: 'Yangi oila qurilganda, farzand tug\'ilganda yoki Navro\'z arafasida daraxt ekish va mahalla bo\'lib obodonlashtirish an\'anasi.',
     edu: 'Pedagogik ahamiyati: Jamoaviy ekologik faoliyat va amaliy mehnat tarbiyasi.'
@@ -148,7 +168,7 @@ const traditionsData = [
   {
     category: 'tuproq',
     categoryLabel: 'Tuproq va bog\'dorchilik',
-    icon: '🌱',
+    icon: svgIcons.leaf,
     title: 'Almashlab ekish va yerning dam olishi',
     desc: 'Dehqonchilikda yerni haddan tashqari charchatmaslik, tabiiy o\'g\'itlardan foydalanish va tuproq unumdorligini asrash tajribasi.',
     edu: 'Pedagogik ahamiyati: Barqaror qishloq xo\'jaligi va tuproq ekologiyasi bo\'yicha ko\'nikmalar.'
@@ -156,7 +176,7 @@ const traditionsData = [
   {
     category: 'tabiat',
     categoryLabel: 'Hayvonot va o\'simliklar',
-    icon: '🕊️',
+    icon: svgIcons.feather,
     title: 'Qushlar va jonivorlarga rahm-shafqat',
     desc: 'Bahorda qush uyalarini buzmaslik, qishda ularga don sepish, laylak va qaldirg\'ochlarni xonadon barakasi deb bilish.',
     edu: 'Pedagogik ahamiyati: Bioetika, empatiya va biologik xilma-xillikni asrash tarbiyasi.'
@@ -164,7 +184,7 @@ const traditionsData = [
   {
     category: 'hikmat',
     categoryLabel: 'Xalq hikmatlari',
-    icon: '📖',
+    icon: svgIcons.book,
     title: '"Birni kessang, o\'nni ek" tamoyili',
     desc: 'Xalq maqollari va rivoyatlarida o\'rmonlarni tiklash, tabiatdan olgan ne\'mat o\'rnini o\'n barobar to\'ldirish g\'oyasi mujassam.',
     edu: 'Pedagogik ahamiyati: Adabiyot va tarbiya darslarida ekologik tafakkurni rivojlantirish.'
@@ -184,7 +204,7 @@ function renderTraditions(filter = 'all') {
       <div>
         <div class="tradition-meta">
           <span class="badge ${item.category === 'hikmat' || item.category === 'tuproq' ? 'sky' : ''}">${item.categoryLabel}</span>
-          <span style="font-size: 1.45rem;">${item.icon}</span>
+          <span class="sticker-pill">${item.icon}</span>
         </div>
         <h3>${item.title}</h3>
         <p>${item.desc}</p>
@@ -711,10 +731,10 @@ function getIdeas() {
 function renderIdeas() {
   const ideas = getIdeas();
   ideaList.innerHTML = ideas.map((item) => `
-    <article class="idea-item">
+    <article class="idea-item fade-in">
       <div class="idea-head">
         <strong>${item.author}</strong>
-        <span>📍 ${item.region}</span>
+        <span style="display: inline-flex; align-items: center; gap: 4px;">${svgIcons.pin} ${item.region}</span>
       </div>
       <p style="font-size: 0.92rem; color: var(--text-main);">${item.text}</p>
     </article>
